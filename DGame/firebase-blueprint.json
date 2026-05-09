@@ -1,0 +1,192 @@
+{
+  "entities": {
+    "User": {
+      "title": "User Profile",
+      "description": "User account information and gaming stats.",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string" },
+        "displayName": { "type": "string" },
+        "photoURL": { "type": "string" },
+        "birthDate": { "type": "string" },
+        "xp": { "type": "number" },
+        "roomCount": { "type": "number" },
+        "coins": { "type": "number" },
+        "vipLevel": { "type": "number" },
+        "language": { "type": "string" },
+        "region": { "type": "string" },
+        "role": { "type": "string" },
+        "following": { "type": "array", "items": { "type": "string" } },
+        "followers": { "type": "array", "items": { "type": "string" } },
+        "lastGiftIcon": { "type": "string" },
+        "lastGiftByName": { "type": "string" },
+        "receivedXP": { "type": "number" },
+        "gifts": { 
+          "type": "array", 
+          "items": { 
+            "type": "object",
+            "properties": {
+              "id": { "type": "string" },
+              "icon": { "type": "string" },
+              "name": { "type": "string" },
+              "timestamp": { "type": "string" }
+            }
+          }
+        }
+      },
+      "required": ["uid", "displayName"]
+    },
+    "Status": {
+      "title": "User Status",
+      "description": "WhatsApp-like status updates.",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string" },
+        "displayName": { "type": "string" },
+        "photoURL": { "type": "string" },
+        "text": { "type": "string" },
+        "imageUrl": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      }
+    },
+    "Room": {
+      "title": "Chat Room",
+      "description": "A collaborative chat room with seating and custom backgrounds.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "name": { "type": "string" },
+        "creatorId": { "type": "string" },
+        "admins": { "type": "array", "items": { "type": "string" } },
+        "backgroundUrl": { "type": "string" },
+        "coverUrl": { "type": "string" },
+        "xp": { "type": "number" },
+        "lastClearedAt": { "type": "string", "format": "date-time" },
+        "seats": { 
+          "type": "array", 
+          "items": { 
+            "type": "object",
+            "properties": {
+              "uid": { "type": "string" },
+              "displayName": { "type": "string" },
+              "photoURL": { "type": "string" },
+              "slotIndex": { "type": "number" },
+              "role": { "type": "string" }
+            }
+          }
+        },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["name", "creatorId"]
+    },
+    "Message": {
+      "title": "Room Message",
+      "description": "A message sent within a chat room.",
+      "type": "object",
+      "properties": {
+        "senderId": { "type": "string" },
+        "senderName": { "type": "string" },
+        "senderPhoto": { "type": "string" },
+        "senderRole": { "type": "string" },
+        "text": { "type": "string" },
+        "imageUrl": { "type": "string" },
+        "type": { "type": "string", "enum": ["text", "image", "gift"] },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["senderId", "type"]
+    },
+    "Conversation": {
+      "title": "Private Conversation",
+      "description": "Private message session between two users.",
+      "type": "object",
+      "properties": {
+        "participantIds": { "type": "array", "items": { "type": "string" } },
+        "participants": { "type": "array", "items": { "type": "object" } },
+        "lastMessage": { "type": "string" },
+        "lastMessageAt": { "type": "string", "format": "date-time" },
+        "lastMessageSenderId": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      }
+    },
+    "GlobalAnnouncement": {
+      "title": "Global Announcement",
+      "description": "System-wide messages shown to everyone.",
+      "type": "object",
+      "properties": {
+        "text": { "type": "string" },
+        "senderId": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      }
+    },
+    "SystemChatMessage": {
+      "title": "System Chat Message",
+      "description": "Global messages sent by system administrators.",
+      "type": "object",
+      "properties": {
+        "senderId": { "type": "string" },
+        "senderName": { "type": "string" },
+        "text": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["senderId", "senderName", "text", "createdAt"]
+    },
+    "DiscoveryPost": {
+      "title": "Discovery Post",
+      "description": "A post shared in the Keşfet section.",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string" },
+        "displayName": { "type": "string" },
+        "photoURL": { "type": "string" },
+        "text": { "type": "string" },
+        "imageUrl": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "isPinned": { "type": "boolean" },
+        "role": { "type": "string" }
+      },
+      "required": ["uid", "displayName", "createdAt"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": "User",
+      "description": "User profiles"
+    },
+    "/rooms/{roomId}": {
+      "schema": "Room",
+      "description": "Chat rooms"
+    },
+    "/rooms/{roomId}/messages/{messageId}": {
+      "schema": "Message",
+      "description": "Messages inside a room"
+    },
+    "/status/{statusId}": {
+      "schema": "Status",
+      "description": "User status updates"
+    },
+    "/conversations/{convId}": {
+      "schema": "Conversation",
+      "description": "Private chat conversations"
+    },
+    "/conversations/{convId}/messages/{msgId}": {
+      "schema": "Message",
+      "description": "Private messages"
+    },
+    "/global_announcements/{annId}": {
+      "schema": "GlobalAnnouncement",
+      "description": "System announcements"
+    },
+    "/system_chat/{msgId}": {
+      "schema": "SystemChatMessage",
+      "description": "Global admin chat messages"
+    },
+    "/discovery_posts/{postId}": {
+      "schema": "DiscoveryPost",
+      "description": "Posts in the discovery section"
+    },
+    "/message_archives/{archId}": {
+      "schema": "Message",
+      "description": "Archived messages for admin review"
+    }
+  }
+}

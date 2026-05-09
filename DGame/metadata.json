@@ -1,0 +1,6 @@
+{
+  "name": "DGame",
+  "description": "Premium gaming portal for discovering and playing interactive web games.",
+  "requestFramePermissions": ["microphone"],
+  "majorCapabilities": []
+}

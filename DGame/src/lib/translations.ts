@@ -1,0 +1,72 @@
+export const languages = {
+  AZ: {
+    SOHBET_ODALARI: "Sohbet Odaları",
+    CHAT: "Chat",
+    KESFET: "Kəşfet",
+    AYARLAR: "Ayarlar",
+    MINI_GAMES: "Mini Oyunlar",
+    GIRIS_YAP: "Giriş Et",
+    ODA_KUR: "Oda Yarad",
+    MESAJ_YAZ: "Mesaj yazın...",
+    COIN_REWARD: "Coin mükafatı",
+    DOGUM_TARIHI: "Doğum Tarixi",
+    DIL: "Dil",
+    REGION: "Region",
+    KAYDET: "Yadda Saxla",
+    SONRA_GELECEK: "Tezliklə...",
+    SISTEM_MESAJI: "SISTEM DGAME"
+  },
+  TR: {
+    SOHBET_ODALARI: "Sohbet Odaları",
+    CHAT: "Sohbet",
+    KESFET: "Keşfet",
+    AYARLAR: "Ayarlar",
+    MINI_GAMES: "Mini Oyunlar",
+    GIRIS_YAP: "Giriş Yap",
+    ODA_KUR: "Oda Kur",
+    MESAJ_YAZ: "Mesaj yazın...",
+    COIN_REWARD: "Coin Ödülü",
+    DOGUM_TARIHI: "Doğum Tarihi",
+    DIL: "Dil",
+    REGION: "Bölge",
+    KAYDET: "Kaydet",
+    SONRA_GELECEK: "Yakında...",
+    SISTEM_MESAJI: "SİSTEM DGAME"
+  },
+  RU: {
+    SOHBET_ODALARI: "Чаты",
+    CHAT: "Чат",
+    KESFET: "Обзор",
+    AYARLAR: "Настройки",
+    MINI_GAMES: "Мини-игры",
+    GIRIS_YAP: "Войти",
+    ODA_KUR: "Создать",
+    MESAJ_YAZ: "Напишите что-нибудь...",
+    COIN_REWARD: "Награда",
+    DOGUM_TARIHI: "Дата рождения",
+    DIL: "Язык",
+    REGION: "Регион",
+    KAYDET: "Сохранить",
+    SONRA_GELECEK: "Скоро...",
+    SISTEM_MESAJI: "СИСТЕМА DGAME"
+  },
+  ENG: {
+    SOHBET_ODALARI: "Chat Rooms",
+    CHAT: "Chat",
+    KESFET: "Discover",
+    AYARLAR: "Settings",
+    MINI_GAMES: "Mini Games",
+    GIRIS_YAP: "Login",
+    ODA_KUR: "Create Room",
+    MESAJ_YAZ: "Write a message...",
+    COIN_REWARD: "Coin Reward",
+    DOGUM_TARIHI: "Birth Date",
+    DIL: "Language",
+    REGION: "Region",
+    KAYDET: "Save",
+    SONRA_GELECEK: "Coming Soon...",
+    SISTEM_MESAJI: "SYSTEM DGAME"
+  }
+};
+
+export type LangKey = keyof typeof languages;
